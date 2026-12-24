@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Dashboard Analisis Lengkap Hasil TKA 2026 — 419 Peserta, 12 Kelas, 19 Mata Pelajaran SMAN 4 Cimahi." />
   <title>Analisis Hasil TKA 2026 · SMAN 4 Cimahi</title>
+  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1Vq61Jv7oLHlThyhHlDmL_BsT8rMWQABJ" />
+  <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1Vq61Jv7oLHlThyhHlDmL_BsT8rMWQABJ" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -436,7 +438,8 @@
     .sidebar.collapsed .nav-label,
     .sidebar.collapsed .nav-badge,
     .sidebar.collapsed .sidebar-status,
-    .sidebar.collapsed .footer-btn-label {
+    .sidebar.collapsed .footer-btn-label,
+    .sidebar.collapsed .sidebar-copy {
       opacity: 0;
       width: 0;
       height: 0;
@@ -1764,7 +1767,8 @@
       .sidebar.collapsed .nav-label,
       .sidebar.collapsed .nav-badge,
       .sidebar.collapsed .sidebar-status,
-      .sidebar.collapsed .footer-btn-label {
+      .sidebar.collapsed .footer-btn-label,
+      .sidebar.collapsed .sidebar-copy {
         opacity: 1;
         width: auto;
         height: auto;
@@ -2506,7 +2510,7 @@
       .aurora-bg, .aurora-grid, .aurora-noise,
       .sidebar, .mobile-topbar, .drawer-backdrop,
       .header-actions, .controls, .pill-group,
-      .toolbar, .pagination-bar, .toast,
+      .toolbar .sub-controls-row, .pagination-bar, .toast,
       .modal-backdrop, .btn-print, .btn-primary, .btn-ghost, .seg-tabs {
         display: none !important;
       }
@@ -2551,6 +2555,94 @@
       }
     }
 
+
+    /* Logo Sekolah & Copyright */
+    .brand-mark-logo {
+      background: rgba(255, 255, 255, 0.94);
+      padding: 4px;
+      overflow: hidden;
+      border: 1px solid var(--glass-border-strong);
+      box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .brand-mark-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .mobile-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mobile-logo,
+    .footer-logo {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .sidebar-copy {
+      margin-top: 4px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-subtle);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .footer-brand-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--text-subtle);
+      font-weight: 500;
+    }
+
+    .print-header-brand {
+      display: none;
+    }
+
+    @media print {
+      .print-header-brand {
+        display: flex !important;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+      .print-header-brand img {
+        width: 38px;
+        height: 38px;
+        object-fit: contain;
+      }
+      .print-header-brand span {
+        font-size: 12px;
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+      .app-footer {
+        color: #475569 !important;
+        border-top: 1px solid #cbd5e1;
+        margin-top: 10px;
+        padding-top: 8px;
+      }
+    }
+
   </style>
 </head>
 
@@ -2575,7 +2667,10 @@
           <line x1="4" y1="17" x2="14" y2="17"></line>
         </svg>
       </button>
-      <div class="mobile-title">TKA 2026 · SMAN 4 Cimahi</div>
+      <div class="mobile-title">
+        <img src="https://lh3.googleusercontent.com/d/1Vq61Jv7oLHlThyhHlDmL_BsT8rMWQABJ" alt="Logo SMAN 4 Cimahi" class="mobile-logo" referrerpolicy="no-referrer" onerror="this.style.display='none';" />
+        <span>TKA 2026 · SMAN 4 Cimahi</span>
+      </div>
     </div>
     <button type="button" class="hamburger-btn" id="mobileThemeBtn" aria-label="Ganti tema">
       <svg id="mobileThemeIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
@@ -2595,7 +2690,10 @@
       </button>
 
       <div class="brand">
-        <div class="brand-mark">TKA</div>
+        <div class="brand-mark brand-mark-logo">
+          <img src="https://lh3.googleusercontent.com/d/1Vq61Jv7oLHlThyhHlDmL_BsT8rMWQABJ" alt="Logo SMAN 4 Cimahi" loading="eager" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+          <span style="display:none;color:#0f172a;">TKA</span>
+        </div>
         <div class="brand-text">
           <span class="brand-title">TKA 2026</span>
           <span class="brand-sub">SMAN 4 Cimahi</span>
@@ -2698,6 +2796,8 @@
           </svg>
           <span class="footer-btn-label">Portal Karier</span>
         </a>
+
+        <div class="sidebar-copy">© 2026 SMAN 4 Cimahi</div>
       </div>
     </aside>
 
@@ -2706,6 +2806,10 @@
       <!-- Page Header -->
       <header class="page-header glass">
         <div class="header-meta">
+          <div class="print-header-brand">
+            <img src="https://lh3.googleusercontent.com/d/1Vq61Jv7oLHlThyhHlDmL_BsT8rMWQABJ" alt="Logo SMAN 4 Cimahi" referrerpolicy="no-referrer" onerror="this.style.display='none';" />
+            <span>SMA Negeri 4 Cimahi · Laporan Analisis TKA 2026</span>
+          </div>
           <div class="eyebrow">
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
@@ -2815,7 +2919,7 @@
                 <option value="Wajib">Mapel Wajib (3)</option>
                 <option value="Pilihan">Mapel Pilihan</option>
               </select>
-              <button type="button" class="btn-ghost" id="btnExportSummaryCsv">Ekspor CSV</button>
+              <button type="button" class="btn-ghost" id="btnExportSummaryXlsx">Ekspor Excel</button>
             </div>
           </div>
 
@@ -2863,9 +2967,9 @@
             <div class="sub-controls-row">
               <select class="glass-select" id="selectMapel" style="min-width: 280px;"></select>
               <button type="button" class="btn-ghost" id="btnToggleAllPills">Tampilkan 19 Mapel</button>
-              <button type="button" class="btn-primary" id="btnExportMapelCsv">
+              <button type="button" class="btn-primary" id="btnExportMapelXlsx">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                <span>Ekspor CSV Mapel</span>
+                <span>Ekspor Excel Mapel</span>
               </button>
             </div>
           </div>
@@ -3092,7 +3196,7 @@
               <h2 class="card-title">Ringkasan Performa per Kelas</h2>
               <p class="card-subtitle">Klik baris kelas untuk langsung menampilkan Top 10 siswa dengan rata-rata 5 mapel tertinggi di kelas tersebut</p>
             </div>
-            <button type="button" class="btn-ghost" id="btnExportKelasCsv">Ekspor CSV Kelas</button>
+            <button type="button" class="btn-ghost" id="btnExportKelasXlsx">Ekspor Excel Kelas</button>
           </div>
           <div class="table-wrap">
             <table class="table-wide" id="tblKelasSummary">
@@ -3162,9 +3266,9 @@
             </div>
             <div class="sub-controls-row">
               <button type="button" class="btn-ghost" id="btnResetSiswaFilter">Reset Filter</button>
-              <button type="button" class="btn-primary" id="btnExportSiswaCsv">
+              <button type="button" class="btn-primary" id="btnExportSiswaXlsx">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                <span>Ekspor CSV Hasil Filter</span>
+                <span>Ekspor Excel Hasil Filter</span>
               </button>
             </div>
           </div>
@@ -3297,7 +3401,7 @@
           <div class="code-box">carier/
 ├── index.html          # Halaman utama Portal Karier
 └── tka/
-    └── index.html      # ← Rename index-v2.html menjadi index.html di sini</div>
+    └── index.html      # ← Rename index-v3.html menjadi index.html di sini</div>
           <div class="copy-row">
             <code>carier/tka/index.html</code>
             <button type="button" class="btn-ghost" data-copy="carier/tka/index.html">Salin Path</button>
@@ -3313,7 +3417,11 @@
       </section>
 
       <footer class="app-footer">
-        Dashboard Analisis Hasil TKA 2026 · SMAN 4 Cimahi · 419 Peserta · 12 Kelas · 19 Mata Pelajaran
+        <div class="footer-brand-row">
+          <img src="https://lh3.googleusercontent.com/d/1Vq61Jv7oLHlThyhHlDmL_BsT8rMWQABJ" alt="Logo SMAN 4 Cimahi" class="footer-logo" referrerpolicy="no-referrer" onerror="this.style.display='none';" />
+          <span>Dashboard Analisis Hasil TKA 2026 · SMAN 4 Cimahi</span>
+        </div>
+        <div class="footer-copy">© 2026 PROTECT 4 CMI. All rights reserved.</div>
       </footer>
     </main>
   </div>
@@ -3400,7 +3508,7 @@
         siswa: {
           eyebrow: 'Database Peserta · TKA 2026',
           title: 'Cari Data Siswa (419 Peserta)',
-          subtitle: 'Pencarian cepat nama atau NISN, filter kelas/mapel pilihan/predikat, ekspor CSV, dan Rapor Mini siswa.'
+          subtitle: 'Pencarian cepat nama atau NISN, filter kelas/mapel pilihan/predikat, ekspor Excel (.xlsx), dan Rapor Mini siswa.'
         },
         insight: {
           eyebrow: 'Catatan Analitik & Deployment',
@@ -3539,44 +3647,280 @@
         showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
       }
 
-      function csvCell(v) {
-        const s = String(v ?? '');
-        if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
-        return s;
+      /* ================================================================
+         PURE-JS EXCEL (.XLSX) GENERATOR (ZERO DEPENDENCY · OFFLINE READY)
+         ================================================================ */
+      const CRC32_TABLE = (() => {
+        const t = new Uint32Array(256);
+        for (let i = 0; i < 256; i++) {
+          let c = i;
+          for (let j = 0; j < 8; j++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+          t[i] = c >>> 0;
+        }
+        return t;
+      })();
+
+      function crc32Bytes(bytes) {
+        let crc = 0xffffffff;
+        for (let i = 0; i < bytes.length; i++) {
+          crc = CRC32_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+        }
+        return (crc ^ 0xffffffff) >>> 0;
       }
 
-      function downloadCsv(filename, headers, rows) {
-        const lines = [headers.map(csvCell).join(',')];
-        rows.forEach(r => lines.push(r.map(csvCell).join(',')));
-        const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      function xmlEscape(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&apos;');
+      }
+
+      function excelColLetter(idx) {
+        let res = '', n = idx + 1;
+        while (n > 0) {
+          const rem = (n - 1) % 26;
+          res = String.fromCharCode(65 + rem) + res;
+          n = Math.floor((n - 1) / 26);
+        }
+        return res;
+      }
+
+      function buildZipStore(entries) {
+        const enc = new TextEncoder();
+        const localParts = [];
+        const centralParts = [];
+        let offset = 0;
+
+        entries.forEach(({ name, content }) => {
+          const nameBytes = enc.encode(name);
+          const dataBytes = content instanceof Uint8Array ? content : enc.encode(content);
+          const crc = crc32Bytes(dataBytes);
+          const sz = dataBytes.length;
+
+          const lh = new Uint8Array(30 + nameBytes.length);
+          const ldv = new DataView(lh.buffer);
+          ldv.setUint32(0, 0x04034b50, true);
+          ldv.setUint16(4, 20, true);
+          ldv.setUint16(6, 0x0800, true);
+          ldv.setUint16(8, 0, true);
+          ldv.setUint16(10, 0, true);
+          ldv.setUint16(12, 0, true);
+          ldv.setUint32(14, crc, true);
+          ldv.setUint32(18, sz, true);
+          ldv.setUint32(22, sz, true);
+          ldv.setUint16(26, nameBytes.length, true);
+          ldv.setUint16(28, 0, true);
+          lh.set(nameBytes, 30);
+          localParts.push(lh, dataBytes);
+
+          const ch = new Uint8Array(46 + nameBytes.length);
+          const cdv = new DataView(ch.buffer);
+          cdv.setUint32(0, 0x02014b50, true);
+          cdv.setUint16(4, 20, true);
+          cdv.setUint16(6, 20, true);
+          cdv.setUint16(8, 0x0800, true);
+          cdv.setUint16(10, 0, true);
+          cdv.setUint16(12, 0, true);
+          cdv.setUint16(14, 0, true);
+          cdv.setUint32(16, crc, true);
+          cdv.setUint32(20, sz, true);
+          cdv.setUint32(24, sz, true);
+          cdv.setUint16(28, nameBytes.length, true);
+          cdv.setUint16(30, 0, true);
+          cdv.setUint16(32, 0, true);
+          cdv.setUint16(34, 0, true);
+          cdv.setUint16(36, 0, true);
+          cdv.setUint32(38, 0, true);
+          cdv.setUint32(42, offset, true);
+          ch.set(nameBytes, 46);
+          centralParts.push(ch);
+
+          offset += lh.length + sz;
+        });
+
+        const cdSize = centralParts.reduce((a, b) => a + b.length, 0);
+        const eocd = new Uint8Array(22);
+        const edv = new DataView(eocd.buffer);
+        edv.setUint32(0, 0x06054b50, true);
+        edv.setUint16(4, 0, true);
+        edv.setUint16(6, 0, true);
+        edv.setUint16(8, entries.length, true);
+        edv.setUint16(10, entries.length, true);
+        edv.setUint32(12, cdSize, true);
+        edv.setUint32(16, offset, true);
+        edv.setUint16(20, 0, true);
+
+        return new Blob([...localParts, ...centralParts, eocd], {
+          type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        });
+      }
+
+      function downloadExcel(filename, sheetName, headers, rows, colTypes = []) {
+        const safeSheet = String(sheetName || 'Data').replace(/[:\\/?*\[\]]/g, ' ').trim().slice(0, 31) || 'Data';
+        const colWidths = headers.map(h => String(h).length + 4);
+        rows.forEach(r => {
+          r.forEach((v, ci) => {
+            const len = String(v ?? '').length + 3;
+            if (len > colWidths[ci]) colWidths[ci] = Math.min(42, len);
+          });
+        });
+
+        const colsXml = colWidths
+          .map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${Math.max(10, Math.min(42, w))}" customWidth="1"/>`)
+          .join('');
+
+        const lastCol = excelColLetter(Math.max(0, headers.length - 1));
+        const lastRow = rows.length + 1;
+        const refRange = `A1:${lastCol}${lastRow}`;
+
+        const sheetRows = [];
+        const hCells = headers
+          .map((h, ci) => `<c r="${excelColLetter(ci)}1" t="inlineStr" s="1"><is><t>${xmlEscape(h)}</t></is></c>`)
+          .join('');
+        sheetRows.push(`<row r="1" ht="24" customHeight="1">${hCells}</row>`);
+
+        rows.forEach((r, idx) => {
+          const ri = idx + 2;
+          const zebra = (ri % 2 === 1);
+          const cells = r.map((v, ci) => {
+            const ref = `${excelColLetter(ci)}${ri}`;
+            const ctype = colTypes[ci];
+            if (typeof v === 'number' && Number.isFinite(v) && ctype !== 'text') {
+              const isInt = ctype === 'int' || (!ctype && Number.isInteger(v));
+              const sId = isInt ? (zebra ? 5 : 2) : (zebra ? 6 : 3);
+              return `<c r="${ref}" s="${sId}"><v>${v}</v></c>`;
+            }
+            const sId = zebra ? 7 : 4;
+            return `<c r="${ref}" t="inlineStr" s="${sId}"><is><t xml:space="preserve">${xmlEscape(v ?? '')}</t></is></c>`;
+          }).join('');
+          sheetRows.push(`<row r="${ri}">${cells}</row>`);
+        });
+
+        const sheetXml =
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+          `<dimension ref="${refRange}"/>` +
+          '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
+          '<sheetFormatPr defaultRowHeight="19"/>' +
+          `<cols>${colsXml}</cols>` +
+          `<sheetData>${sheetRows.join('')}</sheetData>` +
+          `<autoFilter ref="${refRange}"/>` +
+          '</worksheet>';
+
+        const stylesXml =
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+          '<numFmts count="2">' +
+          '<numFmt numFmtId="164" formatCode="#,##0"/>' +
+          '<numFmt numFmtId="165" formatCode="#,##0.00"/>' +
+          '</numFmts>' +
+          '<fonts count="2">' +
+          '<font><sz val="10"/><color rgb="FF0F172A"/><name val="Calibri"/></font>' +
+          '<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>' +
+          '</fonts>' +
+          '<fills count="4">' +
+          '<fill><patternFill patternType="none"/></fill>' +
+          '<fill><patternFill patternType="gray125"/></fill>' +
+          '<fill><patternFill patternType="solid"><fgColor rgb="FF0F172A"/><bgColor indexed="64"/></patternFill></fill>' +
+          '<fill><patternFill patternType="solid"><fgColor rgb="FFF8FAFC"/><bgColor indexed="64"/></patternFill></fill>' +
+          '</fills>' +
+          '<borders count="2">' +
+          '<border><left/><right/><top/><bottom/><diagonal/></border>' +
+          '<border>' +
+          '<left style="thin"><color rgb="FFE2E8F0"/></left>' +
+          '<right style="thin"><color rgb="FFE2E8F0"/></right>' +
+          '<top style="thin"><color rgb="FFE2E8F0"/></top>' +
+          '<bottom style="thin"><color rgb="FFE2E8F0"/></bottom>' +
+          '<diagonal/>' +
+          '</border>' +
+          '</borders>' +
+          '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+          '<cellXfs count="8">' +
+          '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+          '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+          '<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>' +
+          '<xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>' +
+          '<xf numFmtId="49" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>' +
+          '<xf numFmtId="164" fontId="0" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>' +
+          '<xf numFmtId="165" fontId="0" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>' +
+          '<xf numFmtId="49" fontId="0" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>' +
+          '</cellXfs>' +
+          '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
+          '</styleSheet>';
+
+        const contentTypesXml =
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+          '<Default Extension="xml" ContentType="application/xml"/>' +
+          '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+          '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+          '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+          '</Types>';
+
+        const relsXml =
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+          '</Relationships>';
+
+        const workbookXml =
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
+          'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+          `<sheets><sheet name="${xmlEscape(safeSheet)}" sheetId="1" r:id="rId1"/></sheets>` +
+          '</workbook>';
+
+        const wbRelsXml =
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+          '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+          '</Relationships>';
+
+        const blob = buildZipStore([
+          { name: '[Content_Types].xml', content: contentTypesXml },
+          { name: '_rels/.rels', content: relsXml },
+          { name: 'xl/workbook.xml', content: workbookXml },
+          { name: 'xl/_rels/workbook.xml.rels', content: wbRelsXml },
+          { name: 'xl/styles.xml', content: stylesXml },
+          { name: 'xl/worksheets/sheet1.xml', content: sheetXml }
+        ]);
+
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = filename;
+        a.download = filename.endsWith('.xlsx') ? filename : filename + '.xlsx';
         document.body.appendChild(a);
         a.click();
         a.remove();
-        URL.revokeObjectURL(url);
-        showToast(`Berhasil mengunduh ${filename}`);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`Berhasil mengunduh ${a.download}`);
       }
 
       function renderFallbackBars(canvasId, labels, values, colors) {
         const canvas = document.getElementById(canvasId);
         if (!canvas) return;
         const parent = canvas.parentElement;
-        const maxV = Math.max(...values, 1);
-        let html = '<div class="fallback-wrap">';
-        labels.forEach((l, i) => {
+        canvas.style.display = 'none';
+        let fb = parent.querySelector('.fallback-wrap');
+        if (!fb) {
+          fb = document.createElement('div');
+          fb.className = 'fallback-wrap';
+          parent.appendChild(fb);
+        }
+        const maxV = values.length ? Math.max(...values, 1) : 1;
+        fb.innerHTML = labels.map((l, i) => {
           const pct = Math.min(100, (values[i] / maxV) * 100).toFixed(1);
           const col = Array.isArray(colors) ? colors[i] : colors;
-          html += `<div class="fb-row">
+          return `<div class="fb-row">
             <div class="fb-lbl" title="${escapeHtml(l)}">${escapeHtml(l)}</div>
             <div class="fb-track"><div class="fb-fill" style="width:${pct}%;background:${col};"></div></div>
             <div class="fb-val">${fmt(values[i])}</div>
           </div>`;
-        });
-        html += '</div>';
-        parent.innerHTML = html;
+        }).join('');
       }
 
       function activeSubjects() {
@@ -3701,6 +4045,8 @@
         state.mpSearch = '';
         state.mpKelas = 'ALL';
         state.mpPred = 'ALL';
+        state.mpSortKey = 'nilai';
+        state.mpSortDir = 'desc';
         document.getElementById('selectMapel').value = mapelName;
         document.getElementById('searchMapelPart').value = '';
         document.getElementById('filterKelasMapelPart').value = 'ALL';
@@ -3848,8 +4194,8 @@
               },
               scales: {
                 x: {
-                  min: state.scaleMode === 'full' ? 0 : Math.max(0, Math.floor((Math.min(...valsMean) - 35) / 10) * 10),
-                  max: state.scaleMode === 'full' ? 800 : Math.min(800, Math.ceil((Math.max(...valsMean) + 25) / 10) * 10),
+                  min: (state.scaleMode === 'full' || !valsMean.length) ? 0 : Math.max(0, Math.floor((Math.min(...valsMean) - 35) / 10) * 10),
+                  max: (state.scaleMode === 'full' || !valsMean.length) ? 800 : Math.min(800, Math.ceil((Math.max(...valsMean) + 25) / 10) * 10),
                   grid: { color: c.grid },
                   ticks: { color: c.tickMuted, font: { size: 11 } }
                 },
@@ -3996,18 +4342,33 @@
       /* ================================================================
          VIEW 2: ANALISA & TOP 10 PER MAPEL
          ================================================================ */
-      function initMapelControls() {
+      function populateMapelSelect() {
         const sel = document.getElementById('selectMapel');
-        const gW = document.createElement('optgroup'); gW.label = 'Mata Pelajaran Wajib (3)';
-        const gP = document.createElement('optgroup'); gP.label = 'Mata Pelajaran Pilihan (16)';
-        RAW.subjects.forEach(s => {
+        const subs = activeSubjects();
+        const wajib = subs.filter(s => s.kat === 'Wajib');
+        const pilihan = subs.filter(s => s.kat !== 'Wajib');
+        sel.innerHTML = '';
+        const gW = document.createElement('optgroup'); gW.label = `Mata Pelajaran Wajib (${wajib.length})`;
+        const gP = document.createElement('optgroup'); gP.label = `Mata Pelajaran Pilihan (${pilihan.length})`;
+        wajib.forEach(s => {
           const o = document.createElement('option');
           o.value = s.mapel;
           o.textContent = `${s.mapel} (${s.n} siswa)`;
-          (s.kat === 'Wajib' ? gW : gP).appendChild(o);
+          gW.appendChild(o);
+        });
+        pilihan.forEach(s => {
+          const o = document.createElement('option');
+          o.value = s.mapel;
+          o.textContent = `${s.mapel} (${s.n} siswa)`;
+          gP.appendChild(o);
         });
         sel.appendChild(gW);
         sel.appendChild(gP);
+        if (subs.some(s => s.mapel === state.selectedMapel)) sel.value = state.selectedMapel;
+      }
+
+      function initMapelControls() {
+        populateMapelSelect();
 
         const selK = document.getElementById('filterKelasMapelPart');
         RAW.classes.forEach(c => {
@@ -4019,8 +4380,13 @@
       }
 
       function renderMapelPills() {
-        const list = state.showAllPills ? RAW.subjects : RAW.subjects.slice(0, 9);
-        document.getElementById('btnToggleAllPills').textContent = state.showAllPills ? 'Ringkas (9 Mapel)' : 'Tampilkan 19 Mapel';
+        const subs = activeSubjects();
+        let list = state.showAllPills ? subs : subs.slice(0, 9);
+        if (!state.showAllPills && !list.some(s => s.mapel === state.selectedMapel)) {
+          const activeSub = subs.find(s => s.mapel === state.selectedMapel);
+          if (activeSub) list = [...list, activeSub];
+        }
+        document.getElementById('btnToggleAllPills').textContent = state.showAllPills ? 'Ringkas (9 Mapel)' : `Tampilkan ${subs.length} Mapel`;
         document.getElementById('mapelPills').innerHTML = list.map(s => {
           const act = s.mapel === state.selectedMapel ? 'active' : '';
           return `<button type="button" class="mapel-pill ${act}" data-pick-mapel="${escapeHtml(s.mapel)}">
@@ -4131,7 +4497,7 @@
                 }
               },
               scales: {
-                x: { min: Math.max(0, Math.floor((Math.min(...topVals) - 45) / 10) * 10), max: Math.min(820, Math.ceil((Math.max(...topVals) + 15) / 10) * 10), grid: { color: c.grid }, ticks: { color: c.tickMuted } },
+                x: { min: topVals.length ? Math.max(0, Math.floor((Math.min(...topVals) - 45) / 10) * 10) : 0, max: topVals.length ? Math.min(820, Math.ceil((Math.max(...topVals) + 15) / 10) * 10) : 800, grid: { color: c.grid }, ticks: { color: c.tickMuted } },
                 y: { grid: { display: false }, ticks: { color: c.tick, font: { size: 11, weight: '600' } } }
               }
             }
@@ -4159,20 +4525,29 @@
                 }
               },
               scales: {
-                x: { min: Math.max(0, Math.floor((Math.min(...botVals) - 45) / 10) * 10), max: Math.min(820, Math.ceil((Math.max(...botVals) + 25) / 10) * 10), grid: { color: c.grid }, ticks: { color: c.tickMuted } },
+                x: { min: botVals.length ? Math.max(0, Math.floor((Math.min(...botVals) - 45) / 10) * 10) : 0, max: botVals.length ? Math.min(820, Math.ceil((Math.max(...botVals) + 25) / 10) * 10) : 800, grid: { color: c.grid }, ticks: { color: c.tickMuted } },
                 y: { grid: { display: false }, ticks: { color: c.tick, font: { size: 11, weight: '600' } } }
               }
             }
           });
 
-          // Histogram distribution across fixed 50-pt bins (300..800)
-          const bins = [];
-          for (let start = 300; start < 800; start += 50) {
-            bins.push({ start, end: start + 50, label: `${start}–${start + 49}`, count: 0 });
-          }
+          // Histogram distribution aligned exactly to predicate cutoffs (<400, 400-599.99, 600-724.99, >=725)
+          const bins = [
+            { label: '<350',    min: -Infinity, max: 350, color: '#f43f5e', count: 0 },
+            { label: '350–399', min: 350,       max: 400, color: '#f43f5e', count: 0 },
+            { label: '400–449', min: 400,       max: 450, color: '#f59e0b', count: 0 },
+            { label: '450–499', min: 450,       max: 500, color: '#f59e0b', count: 0 },
+            { label: '500–549', min: 500,       max: 550, color: '#f59e0b', count: 0 },
+            { label: '550–599', min: 550,       max: 600, color: '#f59e0b', count: 0 },
+            { label: '600–649', min: 600,       max: 650, color: '#10b981', count: 0 },
+            { label: '650–699', min: 650,       max: 700, color: '#10b981', count: 0 },
+            { label: '700–724', min: 700,       max: 725, color: '#10b981', count: 0 },
+            { label: '725–749', min: 725,       max: 750, color: '#38bdf8', count: 0 },
+            { label: '≥750',    min: 750,       max: Infinity, color: '#38bdf8', count: 0 }
+          ];
           parts.forEach(p => {
-            const idx = Math.min(bins.length - 1, Math.max(0, Math.floor((p.nilai - 300) / 50)));
-            bins[idx].count++;
+            const b = bins.find(x => p.nilai >= x.min && p.nilai < x.max);
+            if (b) b.count++;
           });
           destroyChart('chartMapelHist');
           charts['chartMapelHist'] = new Chart(document.getElementById('chartMapelHist'), {
@@ -4182,7 +4557,7 @@
               datasets: [{
                 label: 'Jumlah Siswa',
                 data: bins.map(b => b.count),
-                backgroundColor: bins.map(b => b.start >= 700 ? '#38bdf8' : b.start >= 600 ? '#10b981' : b.start >= 400 ? '#f59e0b' : '#f43f5e'),
+                backgroundColor: bins.map(b => b.color),
                 borderRadius: 6
               }]
             },
@@ -4243,8 +4618,8 @@
               scales: {
                 x: { grid: { display: false }, ticks: { color: c.tick, font: { size: 10.5, weight: '600' } } },
                 y: {
-                  min: Math.max(0, Math.floor((Math.min(...clsRows.map(r => r.avg)) - 30) / 10) * 10),
-                  max: Math.min(800, Math.ceil((Math.max(...clsRows.map(r => r.avg)) + 20) / 10) * 10),
+                  min: clsRows.length ? Math.max(0, Math.floor((Math.min(...clsRows.map(r => r.avg)) - 30) / 10) * 10) : 0,
+                  max: clsRows.length ? Math.min(800, Math.ceil((Math.max(...clsRows.map(r => r.avg)) + 20) / 10) * 10) : 800,
                   grid: { color: c.grid },
                   ticks: { color: c.tickMuted }
                 }
@@ -4322,6 +4697,9 @@
       function renderKelompok() {
         const subs = activeSubjects();
         const globalAvg = meanOf(subs.map(s => s.mean));
+        const totalActiveN = subs.reduce((a, s) => a + s.n, 0);
+        const globalWeightedAvg = totalActiveN ? subs.reduce((a, s) => a + s.mean * s.n, 0) / totalActiveN : 0;
+        const refGlobal = state.groupMetric === 'weighted' ? globalWeightedAvg : globalAvg;
         const gStats = GROUPS.map(g => {
           const items = subs.filter(s => s.group === g);
           const n = items.reduce((a, s) => a + s.n, 0);
@@ -4337,7 +4715,7 @@
         document.getElementById('groupCards').innerHTML = gStats.map(gs => {
           const pal = GROUP_PALETTE[gs.group];
           const val = state.groupMetric === 'weighted' ? gs.weighted : gs.unweighted;
-          const diff = val - globalAvg;
+          const diff = val - refGlobal;
           return `
             <article class="kpi-card glass" style="--kpi-glow:${pal.pillBg};--kpi-bg:${pal.pillBg};--kpi-border:${pal.border};--kpi-color:${pal.solid};">
               <div class="kpi-top">
@@ -4345,7 +4723,7 @@
                 <span class="count-chip tabular">${gs.count} mapel</span>
               </div>
               <div class="kpi-value tabular">${fmt(val)}</div>
-              <div class="kpi-sub tabular">${diff >= 0 ? '+' : ''}${fmt(diff)} vs global · ${fmtInt(gs.n)} nilai</div>
+              <div class="kpi-sub tabular">${diff >= 0 ? '+' : ''}${fmt(diff)} vs global (${fmt(refGlobal)}) · ${fmtInt(gs.n)} nilai</div>
               <div class="kpi-sub tabular" style="color:var(--text-muted);font-size:11px;">Rentang: ${fmt(gs.minMean)} – ${fmt(gs.maxMean)}</div>
             </article>
           `;
@@ -4422,7 +4800,7 @@
             }
           });
         } else {
-          renderFallbackBars('chartGroupAvg', gStats.map(g => g.group), gStats.map(g => g.unweighted), gStats.map(g => GROUP_PALETTE[g.group].solid));
+          renderFallbackBars('chartGroupAvg', gStats.map(g => g.group), gStats.map(g => state.groupMetric === 'weighted' ? g.weighted : g.unweighted), gStats.map(g => GROUP_PALETTE[g.group].solid));
         }
 
         // Detail table
@@ -4485,7 +4863,10 @@
               onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
               plugins: {
                 legend: { position: 'bottom', labels: { color: c.tick, usePointStyle: true, boxWidth: 9, font: { weight: '600' } } },
-                tooltip: { ...getCommonChartTooltip() }
+                tooltip: {
+                  ...getCommonChartTooltip(),
+                  callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${fmt(ctx.raw)}` }
+                }
               },
               scales: {
                 x: { grid: { display: false }, ticks: { color: c.tick, font: { size: 11, weight: '600' } } },
@@ -4667,8 +5048,8 @@
         document.getElementById('siswaInfo').textContent = total ? `Menampilkan ${start + 1}–${end} dari ${total} siswa (Total dataset: 419)` : '0 siswa ditemukan';
 
         let pBtns = `<button type="button" class="page-btn" data-sw-page="${state.siswaPage - 1}" ${state.siswaPage <= 1 ? 'disabled' : ''}>« Prev</button>`;
-        const pStart = Math.max(1, state.siswaPage - 2);
-        const pEnd = Math.min(totalPages, pStart + 4);
+        const pEnd = Math.min(totalPages, Math.max(5, state.siswaPage + 2));
+        const pStart = Math.max(1, pEnd - 4);
         for (let p = pStart; p <= pEnd; p++) {
           pBtns += `<button type="button" class="page-btn ${p === state.siswaPage ? 'active' : ''}" data-sw-page="${p}">${p}</button>`;
         }
@@ -4703,7 +5084,10 @@
             responsive: true, maintainAspectRatio: false,
             plugins: {
               legend: { position: 'bottom', labels: { color: c.tick, usePointStyle: true, boxWidth: 9 } },
-              tooltip: { ...getCommonChartTooltip() }
+              tooltip: {
+                ...getCommonChartTooltip(),
+                callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${fmt(ctx.raw)}` }
+              }
             },
             scales: {
               x: { grid: { display: false }, ticks: { color: c.tick, font: { size: 11, weight: '600' } } },
@@ -4757,11 +5141,14 @@
         }).join('');
 
         document.getElementById('studentModal').classList.add('open');
+        document.body.style.overflow = 'hidden';
         setTimeout(() => renderStudentModalChart(s), 30);
       }
 
       function closeStudentModal() {
         document.getElementById('studentModal').classList.remove('open');
+        document.body.style.overflow = '';
+        destroyChart('chartStudentModal');
         applyTheme._openNisn = null;
       }
 
@@ -4805,9 +5192,14 @@
         // Global hide small sample toggle
         document.getElementById('hideSmallToggle').addEventListener('change', (e) => {
           state.hideSmall = e.target.checked;
-          if (state.hideSmall && SUBJECT_MAP.get(state.selectedMapel)?.small) {
-            state.selectedMapel = RAW.subjects[0].mapel;
+          const subs = activeSubjects();
+          if (state.hideSmall && SUBJECT_MAP.get(state.selectedMapel)?.small && subs.length) {
+            state.selectedMapel = subs[0].mapel;
           }
+          if (state.chartGroup !== 'Semua' && !subs.some(s => s.group === state.chartGroup)) {
+            state.chartGroup = 'Semua';
+          }
+          populateMapelSelect();
           renderView(state.view);
           updateGlobalChips();
           showToast(state.hideSmall ? 'Menyembunyikan 4 mapel sampel kecil (n≤7)' : 'Menampilkan seluruh 19 mapel');
@@ -4856,12 +5248,14 @@
           else { state.sumSortKey = th.dataset.skey; state.sumSortDir = th.dataset.skey === 'mapel' ? 'asc' : 'desc'; }
           renderSummaryTable();
         });
-        document.getElementById('btnExportSummaryCsv').addEventListener('click', () => {
+        document.getElementById('btnExportSummaryXlsx').addEventListener('click', () => {
           const rows = getSummaryRows();
-          downloadCsv(
-            'ringkasan_mapel_tka_2026.csv',
+          downloadExcel(
+            'ringkasan_mapel_tka_2026.xlsx',
+            'Ringkasan Mapel',
             ['Kategori', 'Mata Pelajaran', 'Kelompok', 'Peserta', 'Rata-rata', 'Predikat', 'Median', 'Std Dev', 'Min', 'Max', 'Istimewa', 'Baik', 'Memadai', 'Kurang'],
-            rows.map(s => [s.kat, s.mapel, s.group, s.n, s.mean.toFixed(2), s.mean_p, s.median.toFixed(2), s.std.toFixed(2), s.min.toFixed(2), s.max.toFixed(2), s.preds.Istimewa, s.preds.Baik, s.preds.Memadai, s.preds.Kurang])
+            rows.map(s => [s.kat, s.mapel, s.group, s.n, Number(s.mean.toFixed(2)), s.mean_p, Number(s.median.toFixed(2)), Number(s.std.toFixed(2)), Number(s.min.toFixed(2)), Number(s.max.toFixed(2)), s.preds.Istimewa, s.preds.Baik, s.preds.Memadai, s.preds.Kurang]),
+            ['text', 'text', 'text', 'int', 'dec', 'text', 'dec', 'dec', 'dec', 'dec', 'int', 'int', 'int', 'int']
           );
         });
 
@@ -4895,13 +5289,15 @@
           const b = e.target.closest('[data-mp-page]');
           if (b && !b.disabled) { state.mpPage = Number(b.dataset.mpPage); renderMapelParticipants(); }
         });
-        document.getElementById('btnExportMapelCsv').addEventListener('click', () => {
+        document.getElementById('btnExportMapelXlsx').addEventListener('click', () => {
           const rows = getFilteredMapelParts();
           const slug = state.selectedMapel.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-          downloadCsv(
-            `tka_2026_${slug}.csv`,
+          downloadExcel(
+            `tka_2026_${slug}.xlsx`,
+            state.selectedMapel,
             ['Rank', 'NISN', 'Nama Peserta', 'Kelas', 'Nilai ' + state.selectedMapel, 'Predikat', 'Rata-rata 5 Mapel', 'Predikat 5 Mapel'],
-            rows.map(r => [r.rank, r.nisn, r.nama, r.kelas, r.nilai.toFixed(2), r.pred, r.avg5.toFixed(2), r.avg5_p])
+            rows.map(r => [r.rank, String(r.nisn), r.nama, r.kelas, Number(r.nilai.toFixed(2)), r.pred, Number(r.avg5.toFixed(2)), r.avg5_p]),
+            ['int', 'text', 'text', 'text', 'dec', 'text', 'dec', 'text']
           );
         });
 
@@ -4933,11 +5329,13 @@
           else { state.kelasSortKey = th.dataset.ckey; state.kelasSortDir = th.dataset.ckey === 'kelas' ? 'asc' : 'desc'; }
           renderKelasSummaryAndTop();
         });
-        document.getElementById('btnExportKelasCsv').addEventListener('click', () => {
-          downloadCsv(
-            'ringkasan_kelas_tka_2026.csv',
+        document.getElementById('btnExportKelasXlsx').addEventListener('click', () => {
+          downloadExcel(
+            'ringkasan_kelas_tka_2026.xlsx',
+            'Ringkasan Kelas',
             ['Kelas', 'Jumlah Siswa', 'B. Indonesia', 'B. Inggris', 'Matematika', 'Rata-rata 5 Mapel', 'Predikat', 'Istimewa', 'Baik', 'Memadai', 'Kurang'],
-            RAW.classes.map(cl => [cl.kelas, cl.n, cl.bi.toFixed(2), cl.en.toFixed(2), cl.mt.toFixed(2), cl.avg5.toFixed(2), cl.avg5_p, cl.preds.Istimewa, cl.preds.Baik, cl.preds.Memadai, cl.preds.Kurang])
+            RAW.classes.map(cl => [cl.kelas, cl.n, Number(cl.bi.toFixed(2)), Number(cl.en.toFixed(2)), Number(cl.mt.toFixed(2)), Number(cl.avg5.toFixed(2)), cl.avg5_p, cl.preds.Istimewa, cl.preds.Baik, cl.preds.Memadai, cl.preds.Kurang]),
+            ['text', 'int', 'dec', 'dec', 'dec', 'dec', 'text', 'int', 'int', 'int', 'int']
           );
         });
 
@@ -4972,12 +5370,14 @@
           const b = e.target.closest('[data-sw-page]');
           if (b && !b.disabled) { state.siswaPage = Number(b.dataset.swPage); renderSiswa(); }
         });
-        document.getElementById('btnExportSiswaCsv').addEventListener('click', () => {
+        document.getElementById('btnExportSiswaXlsx').addEventListener('click', () => {
           const rows = getFilteredStudents();
-          downloadCsv(
-            'data_siswa_tka_2026.csv',
+          downloadExcel(
+            'data_siswa_tka_2026.xlsx',
+            'Data Siswa TKA 2026',
             ['Rank Angkatan', 'Rank Kelas', 'NISN', 'Nama Peserta', 'Kelas', 'B. Indonesia', 'Pred BI', 'B. Inggris', 'Pred EN', 'Matematika', 'Pred MT', 'Mapel Pilihan 1', 'Nilai P1', 'Pred P1', 'Mapel Pilihan 2', 'Nilai P2', 'Pred P2', 'Rata-rata 5 Mapel', 'Predikat Akhir'],
-            rows.map(s => [s.r_all, s.r_cls, s.nisn, s.nama, s.kelas, s.bi.toFixed(2), s.bi_p, s.en.toFixed(2), s.en_p, s.mt.toFixed(2), s.mt_p, s.p1_m, s.p1.toFixed(2), s.p1_p, s.p2_m, s.p2.toFixed(2), s.p2_p, s.avg5.toFixed(2), s.avg5_p])
+            rows.map(s => [s.r_all, s.r_cls, String(s.nisn), s.nama, s.kelas, Number(s.bi.toFixed(2)), s.bi_p, Number(s.en.toFixed(2)), s.en_p, Number(s.mt.toFixed(2)), s.mt_p, s.p1_m, Number(s.p1.toFixed(2)), s.p1_p, s.p2_m, Number(s.p2.toFixed(2)), s.p2_p, Number(s.avg5.toFixed(2)), s.avg5_p]),
+            ['int', 'int', 'text', 'text', 'text', 'dec', 'text', 'dec', 'text', 'dec', 'text', 'text', 'dec', 'text', 'text', 'dec', 'text', 'dec', 'text']
           );
         });
 
@@ -5014,7 +5414,10 @@
           if (e.target.id === 'studentModal') closeStudentModal();
         });
         document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') closeStudentModal();
+          if (e.key === 'Escape') {
+            closeStudentModal();
+            closeDrawer();
+          }
         });
       }
 
